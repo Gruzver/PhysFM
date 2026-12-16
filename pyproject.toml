@@ -1,0 +1,60 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kabosu"
+version = "0.1.0"
+description = "Kabosu: small frozen encoders for recordings of physical systems (Kabosu-0.8M and Kabosu-0M), from PhysFM"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE.md"]
+authors = [{ name = "Gruzver Romario Phocco Cáceres" }]
+requires-python = ">=3.10"
+keywords = ["time series", "physical systems", "encoder", "representation learning", "CAFE"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "numpy>=1.24",
+    "torch>=2.1",
+    "safetensors>=0.4",
+    "huggingface_hub>=0.25",
+]
+
+[project.optional-dependencies]
+cafe = ["cafe-benchmark[score]"]           # score on the CAFE benchmark
+train = ["pyarrow>=14", "pandas>=2.0"]     # retrain Kabosu-0.8M
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.urls]
+Homepage = "https://github.com/Gruzver/PhysFM"
+Weights = "https://huggingface.co/Gruzver/Kabosu-0.8M"
+Benchmark = "https://github.com/Forgis-Labs/CAFE"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.uv]
+# the versions the evaluation ran with
+constraint-dependencies = ["torch==2.11.0", "numpy==2.2.6", "scipy==1.15.3", "scikit-learn==1.7.2", "threadpoolctl==3.7.0",
+                           "pandas==2.3.3", "pyarrow==25.0.1"]
+
+[tool.uv.sources]
+cafe-benchmark = { git = "https://github.com/Forgis-Labs/CAFE", rev = "ade813ccda6c01b8c2437fc2da2952a42d4f3fd8" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+ignore = ["E501"]

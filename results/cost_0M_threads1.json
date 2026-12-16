@@ -1,0 +1,49 @@
+{
+ "machine": {
+  "cpu": "x86_64",
+  "torch": "2.11.0+cu130",
+  "cuda": "13.0",
+  "gpu": null,
+  "cpu_threads": 1,
+  "load_average_at_start": [
+   1.662109375,
+   5.13427734375,
+   8.74658203125
+  ]
+ },
+ "runs": [
+  {
+   "device": "cpu",
+   "channels": 4,
+   "samples": 512,
+   "batch": 1,
+   "seconds_per_call": 0.001280055999814067,
+   "ms_per_window": 1.280055999814067
+  },
+  {
+   "device": "cpu",
+   "channels": 4,
+   "samples": 512,
+   "batch": 64,
+   "seconds_per_call": 0.0475403845002802,
+   "ms_per_window": 0.7428185078168781
+  },
+  {
+   "device": "cpu",
+   "channels": 8,
+   "samples": 2048,
+   "batch": 1,
+   "seconds_per_call": 0.005517711500033329,
+   "ms_per_window": 5.517711500033329
+  },
+  {
+   "device": "cpu",
+   "channels": 8,
+   "samples": 2048,
+   "batch": 64,
+   "seconds_per_call": 0.46484020600018994,
+   "ms_per_window": 7.263128218752968
+  }
+ ],
+ "peak_rss_mb": 693
+}

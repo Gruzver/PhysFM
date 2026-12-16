@@ -1,0 +1,63 @@
+{
+ "note": "Pretraining corpus of the released encoder. Regenerate with scripts/fetch_corpus.py.",
+ "sources": [
+  {
+   "name": "Tennessee Eastman process, training simulations",
+   "use": "NOT used by the released training: process episodes: TEP_FaultFree_Training.RData and TEP_Faulty_Training.RData (672 train + 168 validation episodes of 512 steps x 41 sensors). The episodes have 512 steps and the training script keeps only episodes of at least 576 steps, so none of them enters a batch (see TRAINING_DATA_AUDIT.md). Downloaded and hashed because the original run was given this file.",
+   "origin": "Rieth, Amsel, Tran, Cook (2017), Additional Tennessee Eastman Process Simulation Data for Anomaly Detection Evaluation, Harvard Dataverse",
+   "url": "https://doi.org/10.7910/DVN/6C3JR1",
+   "version": "1 (released 2017-07-06)",
+   "licence": "CC0 1.0",
+   "files": {
+    "TEP_FaultFree_Training.RData": {
+     "bytes": 24678017,
+     "md5": "ec126484534331f85001d8c4ebce6d17",
+     "sha256": "12d1055b852763fac09ef36bd7c9612a800c8bf7b6f75f344d12119206f9e940",
+     "url": "https://dataverse.harvard.edu/api/access/datafile/3031241"
+    },
+    "TEP_Faulty_Training.RData": {
+     "bytes": 494063194,
+     "md5": "c5f594d54c47e620ff877feb58407fda",
+     "sha256": "058df8bd90c5f575f44d2f6085bdd3bc3662e3e9cc25a50e34af42be3748952b",
+     "url": "https://dataverse.harvard.edu/api/access/datafile/3031242"
+    }
+   },
+   "required": false
+  },
+  {
+   "name": "FactoryNet, robot simulations only",
+   "use": "robot episodes: 2 of 21 simulation shards (500 healthy + 259 faulted Isaac Sim 4.5.0 episodes; column machine_type is 'ur5_isaac' in all 859,947 rows); only rows with dataset_source == 'simulations'",
+   "origin": "Forgis, FactoryNet (Hugging Face dataset), subset simulations_*; configs at https://github.com/Forgis-Labs/FactoryNet",
+   "url": "https://huggingface.co/datasets/Forgis/FactoryNet",
+   "version": "git revision 3bea3cfc10545d898604f93170108576fd46d518 (last modified 2026-10-08)",
+   "licence": "MIT (simulations_* subset; other subsets of the dataset have other licences and are NOT used)",
+   "files": {
+    "factorynet-sim-nominal-008.parquet": {
+     "bytes": 140146489,
+     "sha256": "592102d79a5ced84731decb819850069353b7fec88a3f25f45f70f0e4055d61d",
+     "url": "https://huggingface.co/datasets/Forgis/FactoryNet/resolve/3bea3cfc10545d898604f93170108576fd46d518/data/simulations_baseline_part_008.parquet",
+     "rows": 566500
+    },
+    "factorynet-sim-counterfactual-009.parquet": {
+     "bytes": 73120079,
+     "sha256": "4bedbc45e7d989dc479a0d3ba5ca6024162900b2ea26359869893a5e1d4e76bf",
+     "url": "https://huggingface.co/datasets/Forgis/FactoryNet/resolve/3bea3cfc10545d898604f93170108576fd46d518/data/simulations_counterfactual_part_009.parquet",
+     "rows": 293447
+    }
+   }
+  },
+  {
+   "name": "Synthetic series",
+   "use": "generated on the fly by kabosu.train.synth (KernelSynth/CauKer-style sums of trends, periodic parts, coloured noise and events); no files",
+   "licence": "code of this repository"
+  }
+ ],
+ "mixture": "each batch: 85% synthetic, 15% robot simulation. Planned 70/15/15 with Tennessee Eastman, but the 512-step TEP episodes are shorter than the 576 steps the script needs (context 512 + future 64) and are all dropped: process episodes kept = 0 of 672, robot training episodes kept = 684 of 684 (the two shards hold 759 episodes; the loader sets 75 aside for validation) (checked 2026-12-15). The original run behaves the same (its log is reproduced by the replay).",
+ "not_used": "No CAFE recording. No Saturn weights or outputs. FactoryNet also holds real recordings (voraus-AD, AURSAD); AURSAD is a CAFE dataset (aursad095). They are not used: the loader rejects every source except 'simulations', and the two shards hold 859,947 rows, all 'simulations'.",
+ "identity_evidence": {
+  "checked": "2026-12-15",
+  "note": "The original files of 2026-12-12 were lost with /tmp; identity of the regenerated corpus rests on this evidence and on the loss replay in corpus/REPLAY_VERDICT.md.",
+  "factorynet": "Hugging Face revision 3bea3cfc10545d898604f93170108576fd46d518, last modified 2026-10-08, i.e. before the first download on 2026-12-11; sha256 of both shards equal the public LFS object ids; the byte size of shard 008 (140,146,489) equals the size logged on 2026-12-11.",
+  "tennessee_eastman": "Harvard Dataverse doi:10.7910/DVN/6C3JR1, still version 1 (released 2017-07-06); md5 of both files equal the values published by Dataverse."
+ }
+}

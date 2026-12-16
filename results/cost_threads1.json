@@ -1,0 +1,89 @@
+{
+ "machine": {
+  "cpu": "x86_64",
+  "torch": "2.11.0+cu130",
+  "cuda": "13.0",
+  "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU",
+  "cpu_threads": 1,
+  "load_average_at_start": [
+   1.5,
+   6.2529296875,
+   9.55810546875
+  ]
+ },
+ "runs": [
+  {
+   "device": "cpu",
+   "channels": 4,
+   "samples": 512,
+   "batch": 1,
+   "seconds_per_call": 0.004833273500480573,
+   "ms_per_window": 4.833273500480573
+  },
+  {
+   "device": "cpu",
+   "channels": 4,
+   "samples": 512,
+   "batch": 64,
+   "seconds_per_call": 0.24472166049963562,
+   "ms_per_window": 3.8237759453068065
+  },
+  {
+   "device": "cpu",
+   "channels": 8,
+   "samples": 2048,
+   "batch": 1,
+   "seconds_per_call": 0.038311948997943546,
+   "ms_per_window": 38.311948997943546
+  },
+  {
+   "device": "cpu",
+   "channels": 8,
+   "samples": 2048,
+   "batch": 64,
+   "seconds_per_call": 2.707888589498907,
+   "ms_per_window": 42.31075921092042
+  },
+  {
+   "device": "cuda",
+   "channels": 4,
+   "samples": 512,
+   "batch": 1,
+   "seconds_per_call": 0.002214912499766797,
+   "ms_per_window": 2.214912499766797,
+   "peak_gpu_mb": 13.2
+  },
+  {
+   "device": "cuda",
+   "channels": 4,
+   "samples": 512,
+   "batch": 64,
+   "seconds_per_call": 0.04140046700013045,
+   "ms_per_window": 0.6468822968770382,
+   "peak_gpu_mb": 72.8
+  },
+  {
+   "device": "cuda",
+   "channels": 8,
+   "samples": 2048,
+   "batch": 1,
+   "seconds_per_call": 0.008614128000772325,
+   "ms_per_window": 8.614128000772325,
+   "peak_gpu_mb": 14.1
+  },
+  {
+   "device": "cuda",
+   "channels": 8,
+   "samples": 2048,
+   "batch": 64,
+   "seconds_per_call": 0.4610894930010545,
+   "ms_per_window": 7.204523328141477,
+   "peak_gpu_mb": 133.4
+  }
+ ],
+ "trained_parameters": 813536,
+ "fixed_hydra_weights": 144,
+ "width_per_channel": 254,
+ "weights_file_mb": 3.11,
+ "peak_rss_mb": 1383
+}

@@ -1,0 +1,20 @@
+{
+ "network": {
+  "width": 128,
+  "depth": 4,
+  "heads": 2,
+  "conv": 32
+ },
+ "hydra": {
+  "groups": 2,
+  "kernels": 4,
+  "dilations": [
+   1,
+   2,
+   4,
+   8
+  ]
+ },
+ "trained_parameters": 813536,
+ "fixed_hydra_weights": 144
+}

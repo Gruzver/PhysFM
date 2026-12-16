@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use these encoders, please cite them as below."
+title: "Kabosu-0.8M and Kabosu-0M"
+authors:
+  - family-names: "Phocco Cáceres"
+    given-names: "Gruzver Romario"
+    email: "gruzver.phocco@pucp.edu.pe"
+    affiliation: "Independent Researcher"
+version: 0.1.0
+date-released: "2026-12-16"
+license: Apache-2.0
+repository-code: "https://github.com/Gruzver/PhysFM"

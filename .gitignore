@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+data/
+corpus/raw/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+runs/
+*.pt
+/encoder*.py
