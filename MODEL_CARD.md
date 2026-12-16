@@ -21,7 +21,8 @@ parameters). Parts 2 and 3 carry part of the score; the controls below measure h
 
 ## Results on CAFE (46 datasets)
 
-Status: under review for the CAFE leaderboard, not yet listed or verified by its maintainers.
+Status: self-reported, not submitted to the CAFE leaderboard. CAFE's rules of 16 December 2026 ask for one forward pass and
+features from the network's own layers; this encoder does not meet them, so comparisons with listed models are not like for like.
 
 CAFE has three tasks: C, classification (19 datasets, balanced accuracy); A, anomaly identification (12 datasets, VUS-PR); FE, forecasting events
 (15 datasets, AUROC). Every metric is chance-normalised, and ALL is the mean of the three task scores. EMA: exponential moving average;

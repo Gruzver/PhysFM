@@ -21,7 +21,8 @@ No weights file, no GPU. NaN and infinite values are replaced by the channel's m
 
 ## Results on CAFE (46 datasets)
 
-Status: under review for the CAFE leaderboard, not yet listed or verified by its maintainers.
+Status: self-reported, not submitted to the CAFE leaderboard. CAFE's rules of 16 December 2026 ask for one forward pass and
+features from the network's own layers; this encoder does not meet them, so comparisons with listed models are not like for like.
 
 Scores are chance-normalised, in points. ALL is the mean of three tasks: C, classification (19 datasets); A, anomaly
 identification (12); FE, forecasting events (15). The other rows are released rows of the CAFE leaderboard.

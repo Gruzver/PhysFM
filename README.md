@@ -6,7 +6,7 @@
   <a href="https://huggingface.co/Gruzver/Kabosu-0.8M"><img src="https://img.shields.io/badge/weights-Hugging_Face-222?style=flat-square" alt="weights"></a>
   <a href="pyproject.toml"><img src="https://img.shields.io/badge/python-3.10%2B-222?style=flat-square" alt="python 3.10+"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache_2.0-222?style=flat-square" alt="Apache 2.0"></a>
-  <a href="https://github.com/Forgis-Labs/CAFE"><img src="https://img.shields.io/badge/CAFE_leaderboard-under_review-b8860b?style=flat-square" alt="CAFE leaderboard: under review"></a>
+  <a href="https://github.com/Forgis-Labs/CAFE"><img src="https://img.shields.io/badge/CAFE_scores-self--reported-222?style=flat-square" alt="CAFE scores: self-reported"></a>
 </p>
 
 # PhysFM
@@ -64,8 +64,10 @@ identification, FE: forecasting events.
 - **Kabosu-0.8M is level with Saturn-20M**, not shown to be better: +0.38 points, 95% interval [-0.20, +0.97] when the
   datasets are resampled ([+0.07, +0.68] with the datasets held fixed).
 - **Most of the score comes without training:** the network adds 1.3 points to Kabosu-0M.
-- **Status: under review for the CAFE leaderboard, not yet listed.** The scores were computed with CAFE's code on one
-  laptop and have not been verified by its maintainers.
+- **Not submitted to the CAFE leaderboard.** CAFE's rules of 16 December 2026 ask for one forward pass and features taken
+  from the network's own layers. These encoders add fixed statistics and Hydra, and Kabosu-0.8M averages several passes on
+  long recordings, so they fall outside those rules and the comparison above is not like for like.
+- The scores were computed with CAFE's code on one laptop and have not been verified by its maintainers.
 
 Full tables and per-dataset scores: [results/comparison.md](results/comparison.md).
 
