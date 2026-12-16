@@ -61,6 +61,8 @@ identification, FE: forecasting events.
 | **Kabosu-0M** | 0 | **73.41** | 83.31 | 63.50 | 73.43 |
 | Saturn-1M | 0.97M | 73.37 | 82.44 | 65.49 | 72.19 |
 
+*Table last updated: 16 December 2026.*
+
 - **Kabosu-0.8M is level with Saturn-20M**, not shown to be better: +0.38 points, 95% interval [-0.20, +0.97] when the
   datasets are resampled ([+0.07, +0.68] with the datasets held fixed).
 - **Most of the score comes without training:** the network adds 1.3 points to Kabosu-0M.

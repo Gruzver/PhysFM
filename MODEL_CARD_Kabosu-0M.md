@@ -34,6 +34,8 @@ identification (12); FE, forecasting events (15). The other rows are released ro
 | Saturn-20M | 74.33 [73.80, 74.82] | 84.08 | 65.92 | 72.99 |
 | Saturn-1M | 73.37 | 82.44 | 65.49 | 72.19 |
 
+*Table last updated: 16 December 2026.*
+
 Paired differences in ALL, with the 95% interval of the shared test-material draws:
 
 - against Saturn-20M: -0.92 [-1.28, -0.57], below;

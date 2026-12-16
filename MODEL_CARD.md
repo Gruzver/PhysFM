@@ -42,6 +42,8 @@ seed 17, scored from the packaged encoder in a clean environment (`results/compa
 | Saturn-10M (released) | 74.08 | 83.81 | 65.93 | 72.49 |
 | Saturn-1M (released) | 73.37 | 82.44 | 65.49 | 72.19 |
 
+*Table last updated: 16 December 2026.*
+
 Difference to the released Saturn rows (ours minus Saturn, points):
 
 | | ALL, same test-material draws | ALL, datasets resampled too | C | A | FE |
