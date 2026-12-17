@@ -1,0 +1,9 @@
+{
+ "network": {
+  "width": 128,
+  "depth": 3,
+  "heads": 2,
+  "filters": 32
+ },
+ "parameters": 615008
+}

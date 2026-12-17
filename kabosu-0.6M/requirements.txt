@@ -1,0 +1,10 @@
+# versions of the released scores; Python 3.12
+torch==2.11.0
+numpy==2.2.6
+safetensors>=0.4
+huggingface_hub>=0.25
+# training: the two simulation files
+pandas==2.3.3
+pyarrow==25.0.1
+# tests
+pytest>=8

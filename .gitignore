@@ -9,3 +9,4 @@ corpus/raw/
 runs/
 *.pt
 /encoder*.py
+kabosu-0.6M/corpus/

@@ -11,7 +11,7 @@
 
 # PhysFM
 
-PhysFM is research towards a foundation model for physical systems. Its first release, **Kabosu**, is two small frozen
+PhysFM is research towards a foundation model for physical systems. **Kabosu** is its family of small frozen
 encoders: a recording with any number of channels goes in, one vector per recording comes out, and a light head (for example
 logistic regression) does the task. They are a first step, not yet that foundation model.
 
@@ -22,6 +22,7 @@ logistic regression) does the task. They are a first step, not yet that foundati
 
 | Model | What it is | Trained parameters | Values per channel | Card |
 |---|---|--:|--:|---|
+| **Kabosu-0.6M** (newest) | small Transformer alone, one forward pass | 615,008 | 256 | [card](kabosu-0.6M/README.md) |
 | **Kabosu-0.8M** | small Transformer + 62 statistics + compact Hydra | 813,536 | 254 | [card](MODEL_CARD.md) |
 | **Kabosu-0M** | 62 statistics + compact Hydra, no training | 0 | 126 | [card](MODEL_CARD_Kabosu-0M.md) |
 
@@ -55,13 +56,19 @@ identification, FE: forecasting events.
 
 | Model | Trained parameters | CAFE | C | A | FE |
 |---|--:|--:|--:|--:|--:|
+| **Kabosu-0.6M** | 0.62M | **74.82** | 84.00 | 67.15 | 73.30 |
 | **Kabosu-0.8M** | 0.81M | **74.71** | 84.72 | 65.32 | 74.10 |
 | Saturn-20M | 20.78M | 74.33 | 84.08 | 65.92 | 72.99 |
 | Saturn-10M | 10.63M | 74.08 | 83.81 | 65.93 | 72.49 |
 | **Kabosu-0M** | 0 | **73.41** | 83.31 | 63.50 | 73.43 |
 | Saturn-1M | 0.97M | 73.37 | 82.44 | 65.49 | 72.19 |
 
-*Table last updated: 16 December 2026.*
+*Table last updated: 17 December 2026.*
+
+**Kabosu-0.6M** is a network alone and reads a recording in one pass. It is +0.49 points ahead of Saturn-20M on these 46 datasets, 95% interval [+0.19, +0.78]; [-0.34, +1.30]
+when the datasets are resampled too, so it is not shown to be better in general. Its card, code and training script are in [kabosu-0.6M](kabosu-0.6M/README.md).
+
+The rest of this page is about the two earlier models.
 
 - **Kabosu-0.8M is level with Saturn-20M**, not shown to be better: +0.38 points, 95% interval [-0.20, +0.97] when the
   datasets are resampled ([+0.07, +0.68] with the datasets held fixed).
