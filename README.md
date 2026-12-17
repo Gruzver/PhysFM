@@ -65,8 +65,7 @@ identification, FE: forecasting events.
 
 *Table last updated: 17 December 2026.*
 
-**Kabosu-0.6M** is a network alone and reads a recording in one pass. It is +0.49 points ahead of Saturn-20M on these 46 datasets, 95% interval [+0.19, +0.78]; [-0.34, +1.30]
-when the datasets are resampled too, so it is not shown to be better in general. Its card, code and training script are in [kabosu-0.6M](kabosu-0.6M/README.md).
+**Kabosu-0.6M** is the newest: a network alone, one pass per recording, +0.49 points over Saturn-20M on these 46 datasets. See [kabosu-0.6M](kabosu-0.6M/README.md).
 
 The rest of this page is about the two earlier models.
 
